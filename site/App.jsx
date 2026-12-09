@@ -70,11 +70,11 @@ function App() {
             </div>
             <div className="ba-grid reveal">
               <figure>
-                <before-after before="assets/ba-front-before.jpg" after="assets/ba-front-after.jpg" before-label="Before" after-label="After"></before-after>
+                <before-after before="assets/ba-front-before.jpg" before-small="assets/ba-front-before-900.jpg" after="assets/ba-front-after.jpg" after-small="assets/ba-front-after-900.jpg" before-label="Before" after-label="After"></before-after>
                 <figcaption>Full exterior remodel, front elevation</figcaption>
               </figure>
               <figure>
-                <before-after before="assets/ba-back-before.jpg" after="assets/ba-back-after.jpg" before-label="Before" after-label="After"></before-after>
+                <before-after before="assets/ba-back-before.jpg" before-small="assets/ba-back-before-900.jpg" after="assets/ba-back-after.jpg" after-small="assets/ba-back-after-900.jpg" before-label="Before" after-label="After"></before-after>
                 <figcaption>Siding, deck &amp; trim, rear elevation</figcaption>
               </figure>
             </div>

@@ -12,6 +12,12 @@
     connectedCallback() {
       const before = this.getAttribute('before') || '';
       const after = this.getAttribute('after') || '';
+      // Optional smaller copies (before-small / after-small, 900px wide): phones and the
+      // two-up layouts download those instead of the full-size photos. Both images wait
+      // until the slider nears the screen.
+      const img = (src, small, cls, alt) => `<img class="${cls}" src="${src}"`
+        + (small ? ` srcset="${small} 900w, ${src} 1440w" sizes="(max-width: 900px) 100vw, 50vw"` : '')
+        + ` alt="${alt}" loading="lazy" decoding="async" />`;
       const bl = this.getAttribute('before-label') || 'Before';
       const al = this.getAttribute('after-label') || 'After';
       this.attachShadow({ mode: 'open' });
@@ -34,10 +40,10 @@
           .lab.b { left:14px; } .lab.a { right:14px; }
           :host(:focus){ outline:2px solid #4da3ff; outline-offset:2px; }
         </style>
-        <img class="base" src="${after}" alt="${al}" />
+        ${img(after, this.getAttribute('after-small'), 'base', al)}
         <span class="lab a">${al}</span>
         <div class="before-wrap">
-          <img class="top" src="${before}" alt="${bl}" />
+          ${img(before, this.getAttribute('before-small'), 'top', bl)}
         </div>
         <span class="lab b">${bl}</span>
         <div class="divider"></div>

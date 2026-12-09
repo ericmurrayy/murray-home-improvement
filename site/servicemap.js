@@ -1,8 +1,37 @@
 /* servicemap.js — branded Murray Home Improvement service-area map (Leaflet) */
 (function () {
+  // Pages that don't load Leaflet themselves (the home page, where the map is far below the
+  // fold) get it on demand: ~160 KB of map code loads only when the map nears the screen.
+  var here = (document.currentScript && document.currentScript.src) || '';
+  var vendor = here.replace(/site\/servicemap\.js.*$/, 'assets/vendor/');
+  var loading = false;
+  function loadLeaflet(done) {
+    if (loading) return;
+    loading = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = vendor + 'leaflet-1.9.4.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = vendor + 'leaflet-1.9.4.js';
+    js.onload = done;
+    document.head.appendChild(js);
+  }
+
   function init() {
     var el = document.getElementById('service-map');
-    if (!el || !window.L || el._built) return;
+    if (!el || el._built) return;
+    if (!window.L) {
+      if (el._waiting || !vendor) return;
+      el._waiting = true;
+      var start = function () { loadLeaflet(init); };
+      if (!('IntersectionObserver' in window)) return start();
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(el);
+      return;
+    }
     el._built = true;
 
     var accent = '#007bff';

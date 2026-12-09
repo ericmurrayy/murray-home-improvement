@@ -44,7 +44,7 @@ function Hero() {
               <a className="hero-tlink" href="cost-estimator.html"><i className="fa fa-calculator" aria-hidden="true"></i> What does it cost?</a>
             </div>
             <div className="proof-row">
-              <a className="proof" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" aria-label="Rated 4.0 on Google from 4 reviews">
+              <a className="proof" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
                 <span className="stars" aria-hidden="true">
                   <i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star-o"></i>
                 </span>

@@ -125,7 +125,7 @@ main.page { display: block; }
 .map-badge .map-badge-txt span { font-size: 12px; color: var(--text-dim); margin-top: 1px; }
 @media (max-width: 520px) { .map-badge { top: 12px; left: 12px; padding: 8px 12px 8px 10px; } .map-badge img { height: 22px; } }
 
-.map-note { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13.5px; color: var(--text-faint); }
+.map-note { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13.5px; color: var(--text-dim); }
 .map-note .ico { color: var(--accent); }
 
 /* teardrop pins */
@@ -362,7 +362,7 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; translate: 0 -50%; }
 .fact ul { margin: 0; padding-left: 18px; color: var(--text-dim); font-size: 14.5px; line-height: 1.55; }
 .fact li { margin-bottom: 4px; }
 .fact a { color: var(--accent-ink); font-weight: 600; }
-.fact-foot { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13.5px; color: var(--text-faint); }
+.fact-foot { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13.5px; color: var(--text-dim); }
 .fact-foot a { color: var(--accent-ink); font-weight: 600; }
 
 /* ---------- cost estimator ---------- */
