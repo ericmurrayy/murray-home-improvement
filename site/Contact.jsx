@@ -142,7 +142,7 @@ function Contact() {
             })}
           </aside>
 
-          <form ref={formRef} className={'contact-form' + (js ? ' js' : '')} action={FORM_ENDPOINT} method="POST" onSubmit={() => setSending(true)}>
+          <form ref={formRef} className={'contact-form' + (js ? ' js' : '')} action={FORM_ENDPOINT} method="POST" onSubmit={e => { if (!e.defaultPrevented) setSending(true); }}>
             <input type="text" name="_honey" style={{ display: 'none' }} tabIndex="-1" autoComplete="off" />
             <input type="hidden" name="_subject" value="New free-quote request — murrayhomeimprovement.com" />
             <input type="hidden" name="_template" value="table" />
@@ -192,20 +192,20 @@ function Contact() {
             <fieldset {...stepProps(3)}>
               <legend style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Step 3 of 3: how to reach you</legend>
               <h3 tabIndex="-1">How can Eric reach you?</h3>
-              <p className="hint">We reply by email or a quick call, whichever you prefer.</p>
+              <p className="hint">Leave a phone number, an email, or both. Eric replies whichever way you prefer.</p>
               <div className="field-row">
                 <div className="field">
                   <label htmlFor="cf-name">Name</label>
                   <input id="cf-name" name="Name" type="text" placeholder="Jane Homeowner" autoComplete="name" required />
                 </div>
                 <div className="field">
-                  <label htmlFor="cf-phone">Phone <small>(optional)</small></label>
+                  <label htmlFor="cf-phone">Phone</label>
                   <input id="cf-phone" name="Phone" type="tel" placeholder="(978) 000-0000" autoComplete="tel" />
                 </div>
               </div>
               <div className="field">
-                <label htmlFor="cf-email">Email</label>
-                <input id="cf-email" name="email" type="email" placeholder="you@email.com" autoComplete="email" required />
+                <label htmlFor="cf-email">Email <small>(or phone)</small></label>
+                <input id="cf-email" name="email" type="email" placeholder="you@email.com" autoComplete="email" />
               </div>
               <div className="field">
                 <label htmlFor="cf-msg">Anything else? <small>(optional)</small></label>

@@ -134,6 +134,35 @@ copyTree(ROOT, OUT, new Set(['index.html', ...jsxFiles]));
 fs.writeFileSync(path.join(OUT, 'index.html'), index);
 fs.writeFileSync(path.join(OUT, 'site', 'home.js'), homeJs);
 
+// Lead tracking. Every page loads site/leads.js (phone-or-email check on the quote forms,
+// and the call/text/quote events). Google Analytics 4 goes on every page once
+// GA4_MEASUREMENT_ID is set (GA4 → Admin → Data streams → Web → "G-…"); SITE_GA4_ID
+// overrides it. The noindexed preview copy never gets it, so its visits don't count.
+const GA4_MEASUREMENT_ID = '';
+{
+  const gaId = (process.env.SITE_GA4_ID ?? GA4_MEASUREMENT_ID).trim();
+  if (gaId && !/^G-[A-Z0-9]{4,}$/.test(gaId)) fail(`GA4 measurement ID "${gaId}" doesn't look like G-XXXXXXX`);
+  const withGa = gaId && !process.env.SITE_NOINDEX;
+  const gaTag = withGa
+    ? `  <script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>\n`
+      + `  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');</script>\n`
+    : '';
+  const walk = d => fs.readdirSync(d, { withFileTypes: true })
+    .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  let tagged = 0;
+  for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+    const r = path.relative(OUT, f).split(path.sep).join('/');
+    const up = '../'.repeat(r.split('/').length - 1);
+    let s = fs.readFileSync(f, 'utf8');
+    if (!s.includes('</head>') || !s.includes('</body>')) fail(`${r} has no </head> or </body> for the lead-tracking tags`);
+    if (gaTag) s = s.replace('</head>', gaTag + '</head>');
+    s = s.replace('</body>', `<script defer src="${up}site/leads.js"></script>\n</body>`);
+    fs.writeFileSync(f, s);
+    tagged++;
+  }
+  console.log(`Lead tracking on ${tagged} pages` + (withGa ? ` with Google Analytics ${gaId}.` : ' (Google Analytics off: no GA4_MEASUREMENT_ID).'));
+}
+
 // Cache-busting. The host serves site/*.css and site/*.js with a 30-day browser cache and no
 // way to change it, so after a deploy returning visitors would get new HTML with the OLD
 // script and stylesheets (React then fails to hydrate and the page keeps the old look).
