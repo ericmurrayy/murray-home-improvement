@@ -24,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.murrayhomeimprovement.com';
 const BIZ = SITE + '/#business', ERIC = SITE + '/#eric-murray';
 const TODAY = '2026-09-23';
-const TOWNS = 'Chelmsford, including North Chelmsford, and the five towns that border it: Lowell, Westford, Tyngsborough, Billerica and Carlisle';
+const TOWNS = 'Chelmsford, including North Chelmsford, and the towns around it: Lowell, Westford, Tyngsborough, Billerica, Carlisle, Acton, Concord and Bedford';
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const fail = m => { console.error('\nENRICH FAILED: ' + m + '\n'); process.exit(1); };

@@ -33,7 +33,7 @@ function Hero() {
             <h1>Chelmsford remodeling, <span className="accent">done right.</span></h1>
             <p className="hero-sub">
               Kitchens, baths, additions and full custom work, built by one craftsman from the first
-              estimate to the final walk-through. Serving Chelmsford and the five towns next door for
+              estimate to the final walk-through. Serving Chelmsford and the towns around it for
               over 30 years.
             </p>
             <div className="hero-actions">

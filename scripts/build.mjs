@@ -138,7 +138,7 @@ fs.writeFileSync(path.join(OUT, 'site', 'home.js'), homeJs);
 // and the call/text/quote events). Google Analytics 4 goes on every page once
 // GA4_MEASUREMENT_ID is set (GA4 → Admin → Data streams → Web → "G-…"); SITE_GA4_ID
 // overrides it. The noindexed preview copy never gets it, so its visits don't count.
-const GA4_MEASUREMENT_ID = '';
+const GA4_MEASUREMENT_ID = 'G-21MGYEV6MS';
 {
   const gaId = (process.env.SITE_GA4_ID ?? GA4_MEASUREMENT_ID).trim();
   if (gaId && !/^G-[A-Z0-9]{4,}$/.test(gaId)) fail(`GA4 measurement ID "${gaId}" doesn't look like G-XXXXXXX`);

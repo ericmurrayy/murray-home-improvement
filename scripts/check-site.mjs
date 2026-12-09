@@ -67,7 +67,9 @@ for (const l of locs) check(html[l === '/' ? '/index.html' : l], `sitemap.xml li
 const allNodes = Object.entries(nodes).flatMap(([p, ns]) => ns.map(n => [p, n]));
 const text = Object.values(html).join('\n');
 check(!/Merrimack Valley/.test(text), 'copy regression: "Merrimack Valley" is back');
-check(!/\b(Dracut|Tewksbury|Andover|Acton|Concord|Bedford)\b/.test(text), 'copy regression: a town outside the service area is back');
+// Acton, Concord and Bedford were re-added in December 2026 at the owner's request.
+check(!/\b(Dracut|Tewksbury|Andover)\b/.test(text), 'copy regression: a town outside the service area is back');
+for (const t of ['acton', 'concord', 'bedford']) check(html[`/towns/${t}.html`], `town page missing: towns/${t}.html`);
 
 // Quote forms post natively (FormSubmit's AJAX endpoint sits behind a bot challenge) and land on thank-you.html.
 // Leads go to the Gmail inbox Eric reads (activated with FormSubmit 2026-09-23), copied to the business address.

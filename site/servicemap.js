@@ -54,8 +54,8 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
     }).addTo(map);
 
-    // Service-area boundary — Chelmsford and the five towns that border it
-    // (Tyngsborough, Lowell, Billerica, Carlisle, Westford).
+    // Service-area boundary — Chelmsford, the five towns that border it
+    // (Tyngsborough, Lowell, Billerica, Carlisle, Westford) and nearby Bedford, Concord and Acton.
     var boundary = [
       [42.700, -71.470], // Tyngsborough, west
       [42.718, -71.420], // Tyngsborough, north (NH line)
@@ -64,9 +64,12 @@
       [42.640, -71.260], // Lowell, east
       [42.600, -71.215], // Billerica, northeast
       [42.545, -71.225], // Billerica, east
-      [42.515, -71.285], // Billerica, south
-      [42.495, -71.345], // Carlisle, south
-      [42.520, -71.405], // Carlisle, west
+      [42.500, -71.240], // Bedford, east
+      [42.462, -71.262], // Bedford, south
+      [42.425, -71.320], // Concord, southeast
+      [42.418, -71.385], // Concord, south
+      [42.445, -71.440], // Acton, south
+      [42.480, -71.487], // Acton, west
       [42.555, -71.480], // Westford, southwest
       [42.600, -71.510], // Westford, west
       [42.645, -71.480], // Westford, northwest
@@ -92,6 +95,9 @@
       [42.5793, -71.4378, 'Westford', 'towns/westford.html'],
       [42.6798, -71.4248, 'Tyngsborough', 'towns/tyngsborough.html'],
       [42.5292, -71.3512, 'Carlisle', 'towns/carlisle.html'],
+      [42.4851, -71.4328, 'Acton', 'towns/acton.html'],
+      [42.4604, -71.3489, 'Concord', 'towns/concord.html'],
+      [42.4906, -71.276, 'Bedford', 'towns/bedford.html'],
     ];
 
     var base = (el.getAttribute('data-base') || '');

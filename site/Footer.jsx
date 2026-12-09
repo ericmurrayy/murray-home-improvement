@@ -27,6 +27,9 @@ function Footer() {
             <a href="towns/westford.html">Westford</a>
             <a href="towns/tyngsborough.html">Tyngsborough</a>
             <a href="towns/carlisle.html">Carlisle</a>
+            <a href="towns/acton.html">Acton</a>
+            <a href="towns/concord.html">Concord</a>
+            <a href="towns/bedford.html">Bedford</a>
             <a href="areas.html">All areas &rarr;</a>
           </div>
           <div className="foot-col">
