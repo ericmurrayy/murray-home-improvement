@@ -392,3 +392,8 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; translate: 0 -50%; }
 .est-tables h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
 .est-tables h3 .fa { color: var(--accent); font-size: 14px; }
 .est-tables .more { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+
+/* ---------- inline quote form (service + town pages) ---------- */
+.quote-band { scroll-margin-top: 72px; }
+.quote-band .prose .btn { text-decoration: none; }
+.quote-band .side-card { position: static; }
