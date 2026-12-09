@@ -120,10 +120,11 @@ function Testimonials() {
 }
 
 function ServiceAreas() {
-  // Chelmsford's five bordering towns — the site deliberately stays within this radius.
+  // Chelmsford's bordering towns plus nearby Acton, Concord and Bedford — keep the area tight.
   const towns = [
     ['Lowell', 'towns/lowell.html'], ['Westford', 'towns/westford.html'], ['Tyngsborough', 'towns/tyngsborough.html'],
     ['Billerica', 'towns/billerica.html'], ['Carlisle', 'towns/carlisle.html'],
+    ['Acton', 'towns/acton.html'], ['Concord', 'towns/concord.html'], ['Bedford', 'towns/bedford.html'],
   ];
   React.useEffect(() => {
     if (window.initServiceMap) window.initServiceMap();
@@ -135,7 +136,7 @@ function ServiceAreas() {
           <span className="eyebrow no-rule" style={{ alignSelf: 'center' }}>Service area</span>
           <h2 className="section-title">Chelmsford and the towns next door</h2>
           <p className="section-lead" style={{ textAlign: 'center', maxWidth: '50ch' }}>
-            Based in Chelmsford, MA, we keep our work close to home: Chelmsford and the five towns that border it.
+            Based in Chelmsford, MA, we keep our work close to home: Chelmsford and the towns around it.
           </p>
         </div>
         <div className="map-wrap reveal">

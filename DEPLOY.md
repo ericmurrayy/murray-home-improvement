@@ -12,7 +12,7 @@ gallery.html, about.html, areas.html, reviews.html, financing.html,
 free-estimate.html (quote form), thank-you.html, warranty.html, privacy.html, 404.html
 services/   (10 pages)         ← Kitchen, Bath, Additions, Second-Story, Basement,
                                  Decks, Siding, Roofing, Windows & Doors, Custom Carpentry
-towns/      (5 pages)          ← Lowell, Westford, Tyngsborough, Billerica, Carlisle
+towns/      (8 pages)          ← Lowell, Westford, Tyngsborough, Billerica, Carlisle, Acton, Concord, Bedford
 guides/     (10 pages)         ← Remodeling cost / planning / permit guides
 site/       ← styles.css, pages.css, JS (cube hero, before/after slider, map, menu) + React JSX
 assets/     ← logos, optimized photos, Font Awesome, self-hosted fonts (fonts/) and
@@ -29,10 +29,11 @@ Not deployed (repo-only reference material): `preview/`, `uploads/`, `colors_and
 
 ### Service area (deliberately small)
 The site targets **Chelmsford** (including North, South, East and West Chelmsford and the Center)
-and **the five towns that border it**: Lowell, Westford, Tyngsborough, Billerica and Carlisle. The
-home page is the Chelmsford page (its headline reads "Chelmsford remodeling, done right"). Town
-pages for Dracut, Tewksbury, Andover, North Andover, Acton, Concord and Bedford were removed in
-September 2026 and 301 to `areas.html`. The town list lives in several places — keep them in step
+and **the five towns that border it**: Lowell, Westford, Tyngsborough, Billerica and Carlisle, plus the
+nearby higher-income towns of **Acton, Concord and Bedford** (re-added December 2026; they do not
+border Chelmsford, so their pages say "nearby", not "neighboring"). The home page is the
+Chelmsford page (its headline reads "Chelmsford remodeling, done right"). Town pages for Dracut,
+Tewksbury, Andover and North Andover were removed in September 2026 and 301 to `areas.html`. The town list lives in several places — keep them in step
 when adding or dropping a town: the `towns/` page, `areas.html` (cards + ItemList schema), the
 footers, the "near you" chips on service pages, `areaServed` in the home and service-page schema,
 `site/More.jsx` (`towns`), `site/servicemap.js` (pins + boundary), and `sitemap.xml`.

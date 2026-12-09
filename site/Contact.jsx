@@ -37,7 +37,7 @@ const PROJECT_TYPES = [
   ['fa-home', 'Siding, roofing or windows'],
   ['fa-wrench', 'Something else'],
 ];
-const TOWNS = ['Chelmsford', 'North Chelmsford', 'Lowell', 'Westford', 'Tyngsborough', 'Billerica', 'Carlisle', 'Another town nearby'];
+const TOWNS = ['Chelmsford', 'North Chelmsford', 'Lowell', 'Westford', 'Tyngsborough', 'Billerica', 'Carlisle', 'Acton', 'Concord', 'Bedford', 'Another town nearby'];
 const BUDGETS = ['Under $25k', '$25k – $75k', '$75k – $150k', '$150k+', 'Not sure yet'];
 const TIMELINES = ['As soon as possible', 'In the next 1–3 months', '3–6 months out', 'Just exploring'];
 
@@ -94,7 +94,7 @@ function Contact() {
   const details = [
     { ico: 'fa-phone', lab: 'Call or text', val: '(978) 479-9406', href: 'tel:19784799406' },
     { ico: 'fa-envelope', lab: 'Email', val: 'eric@murrayhomeimprovement.com', href: 'mailto:eric@murrayhomeimprovement.com' },
-    { ico: 'fa-map-marker', lab: 'Service area', val: 'Chelmsford, MA & the five towns next door', href: null },
+    { ico: 'fa-map-marker', lab: 'Service area', val: 'Chelmsford, MA & nearby towns', href: null },
   ];
 
   return (
