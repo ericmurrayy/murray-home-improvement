@@ -33,7 +33,14 @@ and **the five towns that border it**: Lowell, Westford, Tyngsborough, Billerica
 nearby higher-income towns of **Acton, Concord and Bedford** (re-added December 2026; they do not
 border Chelmsford, so their pages say "nearby", not "neighboring"). The home page is the
 Chelmsford page (its headline reads "Chelmsford remodeling, done right"). Town pages for Dracut,
-Tewksbury, Andover and North Andover were removed in September 2026 and 301 to `areas.html`. The town list lives in several places — keep them in step
+Tewksbury, Andover and North Andover were removed in September 2026 and 301 to `areas.html`.
+
+The build adds a conversion & linking layer to the built pages (see "Conversion & linking layer"
+in `scripts/build.mjs`): a trust strip under every sub-page hero, two real reviews and a "Plan
+your project" row of guide links above the quote form on service and town pages, "Service in
+Town" link text on town pages, and the full town list in sub-page footers. A new town must be
+added to its `TOWNS` list too; a new service needs a `SERVICE_GUIDES` entry (the build fails
+otherwise). The town list lives in several places — keep them in step
 when adding or dropping a town: the `towns/` page, `areas.html` (cards + ItemList schema), the
 footers, the "near you" chips on service pages, `areaServed` in the home and service-page schema,
 `site/More.jsx` (`towns`), `site/servicemap.js` (pins + boundary), and `sitemap.xml`.
