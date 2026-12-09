@@ -75,7 +75,7 @@ function Testimonials() {
       quote: 'Great customer service, quality work.' },
   ];
   const initials = (n) => n.split(' ').slice(0, 2).map(w => w[0]).join('');
-  const Stars = ({ n }) => <span className="stars" aria-label={n + ' out of 5 stars'}>{[1, 2, 3, 4, 5].map(i => <i key={i} className={'fa ' + (i <= n ? 'fa-star' : 'fa-star-o')} aria-hidden="true"></i>)}</span>;
+  const Stars = ({ n }) => <span className="stars" role="img" aria-label={n + ' out of 5 stars'}>{[1, 2, 3, 4, 5].map(i => <i key={i} className={'fa ' + (i <= n ? 'fa-star' : 'fa-star-o')} aria-hidden="true"></i>)}</span>;
   return (
     <section className="section testimonials" id="reviews">
       <div className="wrap">
@@ -85,8 +85,8 @@ function Testimonials() {
           <p className="section-lead" style={{ textAlign: 'center', maxWidth: '46ch' }}>
             Word of mouth is how most of our projects start. Here&rsquo;s what homeowners say.
           </p>
-          <a className="g-rating" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" aria-label="4.0 stars on Google, 4 reviews">
-            <span className="stars"><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star-o"></i></span>
+          <a className="g-rating" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
+            <span className="stars" aria-hidden="true"><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star-o"></i></span>
             <span><b>4.0</b> on Google &middot; 4 reviews</span>
           </a>
         </div>

@@ -6,7 +6,7 @@ function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <a className="brand" href="#top" aria-label="Murray Home Improvement">
-              <img className="footer-logo-badge" src="assets/logo-dark.png" alt="Murray Home Improvement" width="124" height="124" loading="lazy" />
+              <img className="footer-logo-badge" src="assets/logo-dark-248.png" alt="Murray Home Improvement" width="124" height="124" loading="lazy" />
             </a>
             <p>Licensed, insured, owner-operated residential remodeling &amp; building.
               Your remodeling specialist, frame to finish carpentry, in Chelmsford

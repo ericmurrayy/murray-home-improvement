@@ -134,6 +134,35 @@ copyTree(ROOT, OUT, new Set(['index.html', ...jsxFiles]));
 fs.writeFileSync(path.join(OUT, 'index.html'), index);
 fs.writeFileSync(path.join(OUT, 'site', 'home.js'), homeJs);
 
+// Lead tracking. Every page loads site/leads.js (phone-or-email check on the quote forms,
+// and the call/text/quote events). Google Analytics 4 goes on every page once
+// GA4_MEASUREMENT_ID is set (GA4 → Admin → Data streams → Web → "G-…"); SITE_GA4_ID
+// overrides it. The noindexed preview copy never gets it, so its visits don't count.
+const GA4_MEASUREMENT_ID = '';
+{
+  const gaId = (process.env.SITE_GA4_ID ?? GA4_MEASUREMENT_ID).trim();
+  if (gaId && !/^G-[A-Z0-9]{4,}$/.test(gaId)) fail(`GA4 measurement ID "${gaId}" doesn't look like G-XXXXXXX`);
+  const withGa = gaId && !process.env.SITE_NOINDEX;
+  const gaTag = withGa
+    ? `  <script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>\n`
+      + `  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');</script>\n`
+    : '';
+  const walk = d => fs.readdirSync(d, { withFileTypes: true })
+    .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  let tagged = 0;
+  for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+    const r = path.relative(OUT, f).split(path.sep).join('/');
+    const up = '../'.repeat(r.split('/').length - 1);
+    let s = fs.readFileSync(f, 'utf8');
+    if (!s.includes('</head>') || !s.includes('</body>')) fail(`${r} has no </head> or </body> for the lead-tracking tags`);
+    if (gaTag) s = s.replace('</head>', gaTag + '</head>');
+    s = s.replace('</body>', `<script defer src="${up}site/leads.js"></script>\n</body>`);
+    fs.writeFileSync(f, s);
+    tagged++;
+  }
+  console.log(`Lead tracking on ${tagged} pages` + (withGa ? ` with Google Analytics ${gaId}.` : ' (Google Analytics off: no GA4_MEASUREMENT_ID).'));
+}
+
 // Cache-busting. The host serves site/*.css and site/*.js with a 30-day browser cache and no
 // way to change it, so after a deploy returning visitors would get new HTML with the OLD
 // script and stylesheets (React then fails to hydrate and the page keeps the old look).
@@ -160,6 +189,50 @@ fs.writeFileSync(path.join(OUT, 'site', 'home.js'), homeJs);
   }
   if (!rewritten) fail('cache-busting rewrote nothing — the site/ asset references have changed shape');
   console.log(`Cache-busted ${rewritten} site/ asset references across the built pages.`);
+}
+
+// First paint. On a phone, every stylesheet in <head> is a round trip the page waits on, so
+// the site's own CSS (fonts, styles, pages: ~18 KB compressed) is inlined into each page,
+// and the icon font's stylesheet loads without blocking (icons appear a moment later).
+{
+  const walk = d => fs.readdirSync(d, { withFileTypes: true })
+    .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const css = {};
+  for (const n of ['fonts', 'styles', 'pages']) css[n] = fs.readFileSync(path.join(OUT, 'site', n + '.css'), 'utf8');
+  let inlined = 0, deferred = 0;
+  for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+    const r = path.relative(OUT, f).split(path.sep).join('/');
+    const up = '../'.repeat(r.split('/').length - 1);
+    let s = fs.readFileSync(f, 'utf8');
+    s = s.replace(/<link rel="stylesheet" href="((?:\.\.\/)*|\/)site\/(fonts|styles|pages)\.css\?v=[0-9a-f]+" \/>/g, (m, pre, n) => {
+      const base = pre === '/' ? '/' : up;
+      if (css[n].includes('</style')) fail(`site/${n}.css contains "</style"`);
+      inlined++;
+      return `<style>${css[n].replace(/url\(\.\.\/assets\//g, `url(${base}assets/`)}</style>`;
+    });
+    s = s.replace(/<link rel="stylesheet" href="([^"]*assets\/fontawesome\/font-awesome\.min\.css)" \/>/g, (m, href) => {
+      deferred++;
+      return `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="${href}" /></noscript>`;
+    });
+    // The two fonts every page's first screen uses, fetched right away (the home page
+    // already preloads them), and the sub-page hero photo marked as the priority image.
+    if (!s.includes('rel="preload" as="font"')) {
+      const base = s.includes('href="/site/') ? '/' : up;
+      s = s.replace('<style>', ['bricolage-grotesque-var-latin', 'hanken-grotesk-400-latin']
+        .map(n => `<link rel="preload" as="font" type="font/woff2" href="${base}assets/fonts/${n}.woff2" crossorigin />\n  `).join('') + '<style>');
+    }
+    s = s.replace(/<img class="bg" (?![^>]*fetchpriority)/, '<img class="bg" fetchpriority="high" ');
+    // Hero photos sit under a heavy light veil, so phones get the 800px copy where one exists
+    // (assets/<name>-800.jpg); the sizes value deliberately steers phones to it.
+    s = s.replace(/<img class="bg" fetchpriority="high" src="([^"]+)\.jpg"/, (m, stem) => {
+      const local = path.join(OUT, stem.replace(/^(\.\.\/)+|^\//, '') + '-800.jpg');
+      if (!fs.existsSync(local)) return m;
+      return `${m} srcset="${stem}-800.jpg 800w, ${stem}.jpg 1440w" sizes="(max-width: 900px) 50vw, 100vw"`;
+    });
+    fs.writeFileSync(f, s);
+  }
+  if (!inlined) fail('CSS inlining matched no stylesheet links — their markup has changed shape');
+  console.log(`Inlined ${inlined} site stylesheets; icon CSS made non-blocking on ${deferred} pages.`);
 }
 
 // SITE_NOINDEX builds the preview copy on GitHub Pages (.github/workflows/static.yml): every

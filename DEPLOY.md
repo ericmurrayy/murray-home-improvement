@@ -204,6 +204,27 @@ There are two quote forms, both sending to FormSubmit (eric@murrayhomeimprovemen
 - **Text messages (optional):** set `NOTIFY_SMS_GATEWAY` to Eric's carrier email-to-text address
   (AT&T `9784799406@txt.att.net`, T-Mobile `9784799406@tmomail.net`; Verizon retired `@vtext.com`
   in 2025).
+- **Phone or email:** both forms need a name plus a phone number *or* an email (`site/leads.js`
+  checks this before posting), so people who'd rather just get a call aren't turned away.
+
+## Lead tracking (Google Analytics 4)
+
+`site/leads.js` runs on every page (added by the build) and records the actions that become jobs.
+Nothing anyone types is sent.
+
+| Event | When |
+|---|---|
+| `generate_lead` | the thank-you page loads after a quote form went through (`form_page` = where it was sent from) |
+| `quote_form_submit` | a quote form is sent |
+| `click_to_call` / `click_to_text` / `click_to_email` | a phone, text or email link is tapped (`link_location` = sticky bar, header, footer or page) |
+
+**Turning it on:** create a free GA4 property (analytics.google.com → Admin → Create → Property,
+then a Web data stream for `https://www.murrayhomeimprovement.com`), copy its Measurement ID
+(`G-…`) into `GA4_MEASUREMENT_ID` at the top of the lead-tracking block in `scripts/build.mjs`,
+and push. Then in GA4 → Admin → Events, mark `generate_lead`, `click_to_call` and
+`click_to_text` as **key events**, and link Search Console (Admin → Product links). Reports →
+Acquisition → Traffic acquisition then shows which sources (Google search, Maps/Business Profile,
+Facebook…) bring calls and quote requests. The GitHub Pages preview copy never loads Analytics.
 
 ## SEO in place
 

@@ -25,7 +25,7 @@ function Header({ scrolled }) {
           {links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
         <div className="header-cta">
-          <a className="header-rating" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" aria-label="Rated 4.0 on Google from 4 reviews">
+          <a className="header-rating" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
             <i className="fa fa-star" aria-hidden="true"></i><b>4.0</b> on Google
           </a>
           <a className="header-phone" href="tel:19784799406">

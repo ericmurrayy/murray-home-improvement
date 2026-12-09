@@ -34,6 +34,16 @@ main.page { display: block; }
 .page-section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 .prose-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
 @media (max-width: 900px) { .prose-grid { grid-template-columns: 1fr; } }
+/* Free-estimate page: on phones the visitor already tapped "Free Quote", so show the form
+   right away — short hero, form before the "what to expect" copy. */
+@media (max-width: 900px) {
+  .page-hero.compact .wrap { padding-block: 96px 28px; }
+  .page-hero.compact .lead { display: none; } /* the form card repeats it */
+  .page-hero.compact h1 { margin-bottom: 0; }
+  .page-hero.compact .hero-actions { display: none; }
+  .page-hero.compact + .page-section { padding-top: 28px; }
+  .prose-grid.form-first > aside { order: -1; }
+}
 .prose h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 20px; text-wrap: balance; }
 .prose h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; margin: 34px 0 12px; }
 .prose p { color: var(--text-dim); font-size: 16.5px; line-height: 1.72; margin-bottom: 18px; max-width: 62ch; text-wrap: pretty; }
@@ -115,7 +125,7 @@ main.page { display: block; }
 .map-badge .map-badge-txt span { font-size: 12px; color: var(--text-dim); margin-top: 1px; }
 @media (max-width: 520px) { .map-badge { top: 12px; left: 12px; padding: 8px 12px 8px 10px; } .map-badge img { height: 22px; } }
 
-.map-note { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13.5px; color: var(--text-faint); }
+.map-note { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13.5px; color: var(--text-dim); }
 .map-note .ico { color: var(--accent); }
 
 /* teardrop pins */
@@ -352,7 +362,7 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; translate: 0 -50%; }
 .fact ul { margin: 0; padding-left: 18px; color: var(--text-dim); font-size: 14.5px; line-height: 1.55; }
 .fact li { margin-bottom: 4px; }
 .fact a { color: var(--accent-ink); font-weight: 600; }
-.fact-foot { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13.5px; color: var(--text-faint); }
+.fact-foot { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13.5px; color: var(--text-dim); }
 .fact-foot a { color: var(--accent-ink); font-weight: 600; }
 
 /* ---------- cost estimator ---------- */
