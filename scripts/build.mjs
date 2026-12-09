@@ -163,6 +163,104 @@ const GA4_MEASUREMENT_ID = 'G-21MGYEV6MS';
   console.log(`Lead tracking on ${tagged} pages` + (withGa ? ` with Google Analytics ${gaId}.` : ' (Google Analytics off: no GA4_MEASUREMENT_ID).'));
 }
 
+// Conversion & linking layer (Dec 2026). Added to the built pages, so the hand-written sources
+// stay as they are:
+//   • a trust strip (Google rating, license, years, free estimates) under every sub-page hero
+//   • two real customer reviews above the quote form on service and town pages
+//   • a "Plan your project" row on service and town pages linking the matching cost guides,
+//     planning guides and the cost estimator (service ↔ guide ↔ town interlinking)
+//   • town pages: the service links read "Kitchen Remodeling in Concord", etc.
+//   • every footer's "Service Areas" column lists all the towns we serve
+{
+  const walk = d => fs.readdirSync(d, { withFileTypes: true })
+    .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const TOWNS = [['Chelmsford', 'index.html'], ['Lowell', 'towns/lowell.html'], ['Billerica', 'towns/billerica.html'],
+    ['Westford', 'towns/westford.html'], ['Tyngsborough', 'towns/tyngsborough.html'], ['Carlisle', 'towns/carlisle.html'],
+    ['Acton', 'towns/acton.html'], ['Concord', 'towns/concord.html'], ['Bedford', 'towns/bedford.html']];
+  const G = {
+    kc: 'kitchen-remodel-cost', kp: 'how-to-plan-a-kitchen-remodel', bc: 'bathroom-remodel-cost', ba: 'aging-in-place-bathroom',
+    ac: 'home-addition-cost', pm: 'permits-massachusetts-remodeling', cv: 'cost-vs-value-massachusetts',
+    ch: 'choosing-a-contractor', id: 'preventing-ice-dams',
+  };
+  const SERVICE_GUIDES = {
+    'kitchen-remodeling': ['kc', 'kp', 'cv'], 'bathroom-remodeling': ['bc', 'ba', 'cv'], 'home-additions': ['ac', 'pm', 'cv'],
+    'second-story-additions': ['ac', 'pm', 'ch'], 'basement-finishing': ['cv', 'pm', 'ch'], 'decks-porches': ['cv', 'pm', 'ch'],
+    'siding-exterior-remodeling': ['cv', 'id', 'ch'], 'roofing': ['id', 'cv', 'ch'], 'windows-doors': ['cv', 'id', 'ch'],
+    'custom-carpentry': ['kp', 'ch', 'pm'],
+  };
+  const TOWN_GUIDES = ['kc', 'bc', 'ac'];
+  // Guide names from the built guides' <h1> (markup stripped), so links track the guides.
+  const guideName = {};
+  for (const [k, slug] of Object.entries(G)) {
+    const f = path.join(OUT, 'guides', slug + '.html');
+    if (!fs.existsSync(f)) fail(`linking layer: guides/${slug}.html is missing`);
+    const h1 = (fs.readFileSync(f, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+    if (!h1) fail(`linking layer: guides/${slug}.html has no <h1>`);
+    guideName[k] = h1.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  const reviewsSrc = fs.readFileSync(path.join(OUT, 'reviews.html'), 'utf8');
+  const figures = [...reviewsSrc.matchAll(/<figure class="review[^"]*">[\s\S]*?<\/figure>/g)].map(m => m[0]);
+  if (figures.length < 2) fail('linking layer: reviews.html no longer has two review cards to reuse');
+  const ICO = 'fa fa-arrow-right ico';
+  const linkCard = (href, text) => `<a class="link-card" href="${href}">${text}<i class="${ICO}"></i></a>`;
+  const trust = up => `<div class="trust-strip"><div class="wrap">`
+    + `<a class="ti" href="${up}reviews.html"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4.0 on Google</a>`
+    + `<span class="ti"><i class="fa fa-shield" aria-hidden="true"></i> Licensed &amp; insured<span class="ti-x"> &middot; MA CSL #077319</span></span>`
+    + `<span class="ti"><i class="fa fa-user" aria-hidden="true"></i> Owner-operated, 30+ years</span>`
+    + `<span class="ti"><i class="fa fa-file-text-o" aria-hidden="true"></i> Free, itemized estimates</span>`
+    + `</div></div>`;
+  const reviewBand = (up, where) => `<section class="page-section review-band"><div class="wrap">`
+    + `<div class="section-head" style="align-items:center;text-align:center"><span class="eyebrow no-rule" style="align-self:center">Reviews</span>`
+    + `<h2 class="section-title">What homeowners say${where ? ' about working with Eric' : ''}</h2></div>`
+    + `<div class="reviews-grid">${figures.slice(0, 2).join('')}</div>`
+    + `<div class="rb-foot"><a href="${up}reviews.html">Read all reviews <i class="${ICO}"></i></a><a href="${up}gallery.html">See our work <i class="${ICO}"></i></a></div>`
+    + `</div></section>`;
+  const planRow = (up, title, keys) => `<section class="page-section alt plan-links"><div class="wrap">`
+    + `<div class="section-head"><span class="eyebrow">Plan your project</span><h2 class="section-title">${title}</h2></div>`
+    + `<div class="link-grid">${keys.map(k => linkCard(`${up}guides/${G[k]}.html`, guideName[k])).join('')}`
+    + linkCard(`${up}cost-estimator.html`, 'Remodeling cost estimator') + `</div></div></section>`;
+  let n = { trust: 0, reviews: 0, plan: 0, footer: 0 };
+  for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+    const r = path.relative(OUT, f).split(path.sep).join('/');
+    const up = '../'.repeat(r.split('/').length - 1);
+    let s = fs.readFileSync(f, 'utf8');
+    const base = s.includes('href="/site/') ? '/' : up;
+    const isService = /^services\/[a-z-]+\.html$/.test(r), isTown = /^towns\/[a-z-]+\.html$/.test(r);
+    // Trust strip right after the sub-page hero (not on the thank-you or 404 pages).
+    // Not on the free-estimate page either: on phones the form must stay on the first screen.
+    if (!/^(thank-you|404|review-card|free-estimate)\.html$/.test(r)) {
+      const before = s;
+      s = s.replace(/(<section class="page-hero[^"]*">[\s\S]*?<\/section>)/, `$1\n${trust(base)}`);
+      if (s !== before) n.trust++;
+    }
+    if (isService || isTown) {
+      if (!s.includes('<section class="page-section quote-band" id="quote">')) fail(`${r}: no quote band to put reviews above`);
+      const slug = r.replace(/^.*\/|\.html$/g, '');
+      const townName = isTown ? (TOWNS.find(t => t[1] === r) || [])[0] : null;
+      if (isTown && !townName) fail(`linking layer: ${r} isn't in the TOWNS list in scripts/build.mjs`);
+      const keys = isService ? SERVICE_GUIDES[slug] : TOWN_GUIDES;
+      if (!keys) fail(`linking layer: no guides mapped for ${r} in scripts/build.mjs`);
+      const title = isService ? 'Costs, planning and permits' : `Planning a remodel in ${townName}?`;
+      s = s.replace('<section class="page-section quote-band" id="quote">',
+        planRow(up, title, keys) + '\n' + reviewBand(up, isTown) + '\n<section class="page-section quote-band" id="quote">');
+      n.reviews++; n.plan++;
+      if (isTown) {
+        // Descriptive anchors on the town's service grid.
+        s = s.replace(/(<a class="link-card" href="\.\.\/services\/[a-z-]+\.html">)([^<]+)(<i )/g, `$1$2 in ${townName}$3`);
+      }
+    }
+    // Footer: the full town list. (Not the home page: React renders and hydrates that footer
+    // from site/Footer.jsx, so it must match the JSX exactly.)
+    if (r !== 'index.html') s = s.replace(/(<h5>Service Areas<\/h5>)([\s\S]*?)(\s*<\/div>)/, (m, h, inner, end) => {
+      n.footer++;
+      return h + TOWNS.map(([name, href]) => `<a href="${base}${href}">${name}</a>`).join('') + `<a href="${base}areas.html">All areas &rarr;</a>` + end;
+    });
+    fs.writeFileSync(f, s);
+  }
+  if (!n.trust || !n.reviews || !n.footer) fail(`linking layer matched too little: ${JSON.stringify(n)}`);
+  console.log(`Conversion & linking layer: trust strip on ${n.trust} pages, reviews + plan links on ${n.reviews}, full town list in ${n.footer} footers.`);
+}
+
 // Cache-busting. The host serves site/*.css and site/*.js with a 30-day browser cache and no
 // way to change it, so after a deploy returning visitors would get new HTML with the OLD
 // script and stylesheets (React then fails to hydrate and the page keeps the old look).

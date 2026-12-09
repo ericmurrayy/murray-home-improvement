@@ -397,3 +397,48 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; translate: 0 -50%; }
 .quote-band { scroll-margin-top: 72px; }
 .quote-band .prose .btn { text-decoration: none; }
 .quote-band .side-card { position: static; }
+
+/* ---------- sub-page hero: dark photo hero (Dec 2026 upgrade) ----------
+   The photo shows through a navy gradient instead of a pale veil, so every service, town,
+   guide and project page opens on a bold, high-contrast first screen. */
+.page-hero { background: var(--navy); color: #fff; border-bottom: 0; }
+.page-hero .veil { background:
+    linear-gradient(90deg, rgba(10,18,32,0.94) 0%, rgba(10,18,32,0.80) 44%, rgba(10,18,32,0.38) 100%),
+    linear-gradient(0deg, rgba(10,18,32,0.70) 0%, transparent 45%); }
+.page-hero h1 { color: #fff; }
+.page-hero h1 .accent { color: #6fb0ff; }
+.page-hero .lead { color: rgba(255,255,255,0.84); }
+.page-hero .crumb { color: rgba(255,255,255,0.6); }
+.page-hero .crumb a { color: rgba(255,255,255,0.82); }
+.page-hero .crumb a:hover { color: #fff; }
+.page-hero .eyebrow { background: rgba(255,255,255,0.12); color: #fff; backdrop-filter: blur(6px); }
+.page-hero .eyebrow::before { background: #6fb0ff; box-shadow: 0 0 0 4px rgba(111,176,255,0.22); }
+.page-hero .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.34); }
+.page-hero .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+.page-hero .byline, .page-hero .hero-note { color: rgba(255,255,255,0.74); }
+.page-hero .byline b, .page-hero .hero-note a { color: #fff; }
+.page-hero .byline .dot { background: rgba(255,255,255,0.5); }
+.page-hero .hero-note .fa { color: #6fb0ff; }
+@media (max-width: 900px) {
+  .page-hero .veil { background: linear-gradient(180deg, rgba(10,18,32,0.82) 0%, rgba(10,18,32,0.90) 100%); }
+}
+
+/* ---------- trust strip under the hero ---------- */
+.trust-strip { background: var(--surface); border-bottom: 1px solid var(--line); }
+.trust-strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px; padding-block: 16px; font-size: 14px; font-weight: 600; color: var(--text); }
+.trust-strip .ti { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.trust-strip .ti .fa { color: var(--accent); font-size: 15px; }
+.trust-strip .ti .stars { color: var(--star); letter-spacing: 1px; font-size: 13px; }
+.trust-strip a.ti:hover { color: var(--accent-ink); }
+@media (max-width: 700px) {
+  .trust-strip .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding-block: 14px; font-size: 13px; }
+  .trust-strip .ti { white-space: normal; }
+}
+
+/* ---------- review band + "plan your project" links ---------- */
+.review-band .reviews-grid { margin-top: 8px; }
+.review-band .rb-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; margin-top: 26px; font-weight: 600; }
+.review-band .rb-foot a { color: var(--accent-ink); }
+@media (max-width: 760px) { .review-band .reviews-grid { grid-template-columns: 1fr; } }
+.plan-links .link-grid { margin-top: 6px; }
+@media (max-width: 700px) { .trust-strip .ti-x { display: none; } }
