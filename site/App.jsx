@@ -59,6 +59,7 @@ function App() {
         <Services />
         <Contact />
         <Work />
+        <MegaMarquee />
         <section className="section transformation" id="transformation">
           <div className="wrap">
             <div className="section-head reveal" style={{ alignItems: 'center', textAlign: 'center' }}>
@@ -85,6 +86,7 @@ function App() {
         <WhyProcess />
         <BrandBand />
         <ServiceAreas />
+        <FinalCta />
       </main>
       <Footer />
 
