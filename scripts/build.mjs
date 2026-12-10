@@ -19,6 +19,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { applyLocalSeo } from './local-seo.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -233,6 +234,8 @@ const GA4_MEASUREMENT_ID = 'G-21MGYEV6MS';
       s = s.replace(/(<section class="page-hero[^"]*">[\s\S]*?<\/section>)/, `$1\n${trust(base)}`);
       if (s !== before) n.trust++;
     }
+    // Local relevance (town copy, town FAQs, localized <h1>s): see scripts/local-seo.mjs.
+    if (isService || isTown) s = applyLocalSeo(r, s, fail);
     if (isService || isTown) {
       if (!s.includes('<section class="page-section quote-band" id="quote">')) fail(`${r}: no quote band to put reviews above`);
       const slug = r.replace(/^.*\/|\.html$/g, '');
