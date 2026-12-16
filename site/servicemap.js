@@ -34,7 +34,7 @@
     }
     el._built = true;
 
-    var accent = '#007bff';
+    var accent = '#1f4f8a';
 
     var map = L.map(el, {
       zoomControl: false,

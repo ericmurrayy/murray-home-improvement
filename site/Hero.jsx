@@ -1,5 +1,5 @@
-/* Hero.jsx — photo-first hero: copy + proof on the left, a real project photo with
-   floating cards on the right. No WebGL; the page works with JavaScript off. */
+/* Hero.jsx — plain, printed-page hero: Eric's own words and licenses on the left, one real
+   project photo with a caption on the right. Works with JavaScript off. */
 
 /* Responsive project photo: AVIF at 800/1200/1600 px with the 1200 px JPEG as the
    <img src> (what Google indexes and what older browsers get). `p` is the photo's
@@ -21,57 +21,48 @@ const HERO_PHOTO = 'assets/projects/kitchen-remodel-before-and-after/18-the-kitc
 function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="hero-bg" aria-hidden="true"></div>
       <div className="wrap">
         <div className="hero-inner">
           <div className="hero-lead">
-            <div className="hero-chips">
-              <span className="chip"><i className="fa fa-shield" aria-hidden="true"></i> Licensed &amp; insured</span>
-              <span className="chip"><i className="fa fa-user" aria-hidden="true"></i> Owner-operated</span>
-              <span className="chip"><i className="fa fa-map-marker" aria-hidden="true"></i> Chelmsford, MA &middot; est. 1989</span>
-            </div>
-            <h1>Chelmsford remodeling, <span className="accent">done right.</span></h1>
+            <p className="hero-kicker">Owner-operated &middot; Chelmsford, MA</p>
+            <h1>Chelmsford remodeling, built by the same guy who gives you the estimate.</h1>
             <p className="hero-sub">
-              Kitchens, baths, additions and full custom work, built by one craftsman from the first
-              estimate to the final walk-through. Serving Chelmsford and the towns around it for
-              over 30 years.
+              I&rsquo;m Eric Murray. For over 30 years I&rsquo;ve built kitchens, baths, additions and
+              custom carpentry in Chelmsford and the towns next door. You deal with me from the
+              first visit to the final walk-through: no salesmen, no call center, no rotating crews.
+              Licensed and insured in Massachusetts.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary btn-lg" href="#contact">
-                Get a free quote <i className="fa fa-arrow-right ico" aria-hidden="true"></i>
+                Get a free estimate <i className="fa fa-arrow-right ico" aria-hidden="true"></i>
               </a>
-              <a className="btn btn-ghost btn-lg" href="#work">See our work</a>
-              <a className="hero-tlink" href="cost-estimator.html"><i className="fa fa-calculator" aria-hidden="true"></i> What does it cost?</a>
-            </div>
-            <div className="proof-row">
-              <a className="proof" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
-                <span className="stars" aria-hidden="true">
-                  <i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star-o"></i>
-                </span>
-                <div><b>4.0 on Google</b><span>4 reviews</span></div>
+              <a className="btn btn-ghost btn-lg" href="tel:19784799406">
+                <i className="fa fa-phone ico" aria-hidden="true"></i> (978) 479-9406
               </a>
-              <div className="proof"><div><b>30+ years</b><span>remodeling in Chelmsford</span></div></div>
-              <div className="proof"><div><b>Free estimates</b><span>itemized, no surprises</span></div></div>
             </div>
+            <div className="hero-sig">
+              <img src="assets/eric-avatar.jpg" alt="" width="200" height="200" decoding="async" />
+              <p>Call or text, and you&rsquo;ll get me, not an answering service.
+                <a href="cost-estimator.html">Wondering what it costs? Try the estimator.</a></p>
+            </div>
+            <dl className="hero-facts">
+              <div><dt>Google</dt><dd><a href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">4.0 &#9733; (4 reviews)</a></dd></div>
+              <div><dt>Mass. CSL</dt><dd>#077319</dd></div>
+              <div><dt>HIC</dt><dd>#174394</dd></div>
+              <div><dt>In business</dt><dd>Since 1989</dd></div>
+            </dl>
           </div>
 
-          <div className="hero-media">
+          <figure className="hero-media">
             <div className="hero-photo">
               <Pic p={HERO_PHOTO} w="1600" h="1200" eager sizes="(max-width: 960px) 100vw, 46vw"
                 alt="A finished eat-in kitchen remodel by Murray Home Improvement: large island with seating, pendant lights, wood-look tile floor and a new bay window" />
             </div>
-            <div className="hero-avatar">
-              <img src="assets/eric-avatar.jpg" alt="" width="200" height="200" decoding="async" />
-              <div><b>Eric Murray, owner</b><span>Answers the phone himself</span></div>
-            </div>
-            <a className="hero-card" href="projects/kitchen-remodel-before-and-after.html">
-              <span className="hc-ico"><i className="fa fa-cutlery" aria-hidden="true"></i></span>
-              <div>
-                <b>Kitchen remodel, start to finish</b>
-                <span>New island, bay window and tile floors &middot; see the work</span>
-              </div>
-            </a>
-          </div>
+            <figcaption>
+              Eat-in kitchen: new island, bay window and tile floor.{' '}
+              <a href="projects/kitchen-remodel-before-and-after.html">See the whole job, before to after</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

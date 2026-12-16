@@ -1,4 +1,4 @@
-/* Sections.jsx — trust bar, services, work gallery, why-choose + process */
+/* Sections.jsx — trust bar, services, work gallery, why-choose + process, closing note */
 
 const PROJ = 'assets/projects/';
 
@@ -49,22 +49,21 @@ function Services() {
   return (
     <section className="section" id="services">
       <div className="wrap">
-        <div className="section-head reveal" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <span className="eyebrow">What we build</span>
-          <h2 className="section-title">Everything from a new bath to a new floor</h2>
-          <p className="section-lead" style={{ textAlign: 'center', maxWidth: '58ch' }}>Our most-requested work, plus every
-            other service we offer in Chelmsford and the towns next door.</p>
+        <div className="section-head">
+          <span className="eyebrow">What I build</span>
+          <h2 className="section-title">Kitchens, baths, additions, and the rest of the house</h2>
+          <p className="section-lead">The three jobs people call me about most, and below them everything
+            else I take on in Chelmsford and the towns next door.</p>
         </div>
         <div className="services-grid">
           {svc.map(s => (
-            <article className="svc reveal" key={s.n}>
+            <article className="svc" key={s.n}>
               <a className="svc-img" href={s.href} tabIndex="-1" aria-hidden="true">
                 {s.pic
                   ? <Pic p={s.pic} w={s.w} h={s.h} alt="" sizes="(max-width: 980px) 100vw, 33vw" />
                   : <img src={s.img} width={s.w} height={s.h} alt="" loading="lazy" decoding="async" />}
               </a>
               <div className="svc-body">
-                <div className="svc-num">{s.n}</div>
                 <h3><a href={s.href}>{s.t}</a></h3>
                 <p>{s.d}</p>
                 <a className="svc-link" href={s.href}>Explore {s.t.toLowerCase()} <i className="fa fa-arrow-right ico" aria-hidden="true"></i></a>
@@ -72,15 +71,13 @@ function Services() {
             </article>
           ))}
         </div>
-        <div className="svc-more-grid reveal">
+        <div className="svc-more-grid">
           {more.map(m => (
             <a className="svc-mini" key={m.href} href={m.href}>
-              <span className="svc-mini-ico"><i className={'fa ' + m.ico} aria-hidden="true"></i></span>
               <span className="svc-mini-body">
                 <b>{m.t}</b>
                 <span>{m.d}</span>
               </span>
-              <i className="fa fa-arrow-right svc-mini-arrow" aria-hidden="true"></i>
             </a>
           ))}
         </div>
@@ -103,14 +100,14 @@ function Work() {
   return (
     <section className="section work" id="work">
       <div className="wrap">
-        <div className="section-head reveal" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px' }}>
+        <div className="section-head" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-            <span className="eyebrow">Our work</span>
-            <h2 className="section-title">Real projects, real homes,<br />in and around Chelmsford</h2>
+            <span className="eyebrow">Recent work</span>
+            <h2 className="section-title">Jobs I&rsquo;ve finished in and around Chelmsford</h2>
           </div>
           <a className="btn btn-ghost" href="projects/index.html">All 11 projects <i className="fa fa-arrow-right ico" aria-hidden="true"></i></a>
         </div>
-        <div className="work-grid reveal">
+        <div className="work-grid">
           {tiles.map((t, i) => (
             <figure className={t.c} key={i}>
               <a href={t.href} aria-label={t.cap + ' — see the project'}>
@@ -118,7 +115,7 @@ function Work() {
                   ? <Pic p={t.pic} w={t.w} h={t.h} alt={t.cap} sizes={sizesFor(t.c)} />
                   : <img src={t.img} width={t.w} height={t.h} alt={t.cap} loading="lazy" decoding="async" />}
               </a>
-              <figcaption><i className={'fa ' + t.ico} aria-hidden="true"></i>{t.cap}</figcaption>
+              <figcaption>{t.cap}</figcaption>
             </figure>
           ))}
         </div>
@@ -129,30 +126,29 @@ function Work() {
 
 function WhyProcess() {
   const feats = [
-    { ico: 'fa-user', t: 'Owner-operated', d: 'You work directly with Eric Murray on every project. No call centers, no rotating crews.' },
+    { ico: 'fa-user', t: 'The owner on every job', d: 'You work with me directly on every project. I give the estimate, I run the job, and I answer the phone.' },
     { ico: 'fa-shield', t: 'Licensed & insured', d: 'A fully licensed and insured Massachusetts general contractor: MA CSL #077319, HIC #174394.' },
-    { ico: 'fa-diamond', t: 'Quality materials', d: 'Only materials and brands that last, installed the way the manufacturer intended.' },
-    { ico: 'fa-pencil', t: 'Free, itemized estimates', d: 'A fair estimate with a clear breakdown of costs and materials, before any work starts.' },
+    { ico: 'fa-diamond', t: 'Materials that last', d: 'Brands I trust, installed the way the manufacturer intended, so the warranty actually holds.' },
+    { ico: 'fa-pencil', t: 'Free, itemized estimates', d: 'A written estimate that breaks out labor and materials, before any work starts.' },
   ];
   const steps = [
-    { n: '1', t: 'Consult', d: 'We visit your home, listen to your goals and give you a free estimate.' },
-    { n: '2', t: 'Design', d: 'We plan every detail with experienced kitchen and home designers.' },
-    { n: '3', t: 'Build', d: 'Craftsmanship on site and on schedule, with Eric there throughout.' },
-    { n: '4', t: 'Reveal', d: 'You get back a home that fits your life and is built to last.' },
+    { n: '1', t: 'Visit', d: 'I come to your house, look at the space, listen, and send a free written estimate.' },
+    { n: '2', t: 'Plan', d: 'We work out every detail, with experienced kitchen and home designers where the job needs one.' },
+    { n: '3', t: 'Build', d: 'The work happens on schedule, and I\'m on site throughout.' },
+    { n: '4', t: 'Walk-through', d: 'We go over the finished job together, room by room, before I call it done.' },
   ];
   return (
     <section className="section" id="why">
       <div className="wrap">
         <div className="why-layout">
-          <div className="reveal">
+          <div>
             <div className="section-head" style={{ marginBottom: '8px' }}>
               <span className="eyebrow">Why Murray</span>
-              <h2 className="section-title">A contractor you can trust in your home</h2>
+              <h2 className="section-title">What you get when you hire me</h2>
             </div>
             <div className="feat-list">
               {feats.map(f => (
                 <div className="feat" key={f.t}>
-                  <div className="feat-ico"><i className={'fa ' + f.ico} aria-hidden="true"></i></div>
                   <div>
                     <h4>{f.t}</h4>
                     <p>{f.d}</p>
@@ -161,9 +157,9 @@ function WhyProcess() {
               ))}
             </div>
           </div>
-          <div className="reveal">
+          <div>
             <div className="section-head" style={{ marginBottom: '8px' }}>
-              <span className="eyebrow">How we work</span>
+              <span className="eyebrow">How a job goes</span>
               <h2 className="section-title" style={{ fontSize: 'clamp(1.6rem,3vw,2.4rem)' }}>From first call to final walk-through</h2>
             </div>
             <div className="process">
@@ -186,31 +182,23 @@ function WhyProcess() {
 
 Object.assign(window, { TrustBar, Services, Work, WhyProcess });
 
-/* Big scrolling band of what we build (decorative: the same words are in the Services section). */
-function MegaMarquee() {
-  const words = ['Kitchens', 'Bathrooms', 'Additions', 'Second stories', 'Basements', 'Decks & porches', 'Siding', 'Roofing', 'Windows & doors', 'Custom carpentry'];
-  const run = words.concat(words);
-  return (
-    <div className="mega-marquee" aria-hidden="true">
-      <div className="mega-track">{run.map((w, i) => <span key={i}>{w}</span>)}</div>
-    </div>
-  );
-}
-window.MegaMarquee = MegaMarquee;
-
 /* Closing call to action at the bottom of the home page. */
 function FinalCta() {
   return (
     <section className="final-cta" aria-labelledby="final-cta-title">
       <div className="wrap">
-        <span className="eyebrow no-rule" style={{ background: 'rgba(255,255,255,0.12)', color: '#fff', alignSelf: 'center' }}>Free, itemized estimates</span>
-        <h2 id="final-cta-title">Let&rsquo;s build something <span className="accent">you&rsquo;ll love.</span></h2>
-        <p>Tell Eric what you have in mind. He&rsquo;ll get back to you personally, usually within one business day, with a fair, itemized estimate.</p>
-        <div className="hero-actions">
-          <a className="btn btn-primary btn-lg" href="#contact">Get my free quote <i className="fa fa-arrow-right ico" aria-hidden="true"></i></a>
-          <a className="btn btn-ghost btn-lg" href="tel:19784799406"><i className="fa fa-phone ico" aria-hidden="true"></i> (978) 479-9406</a>
+        <div className="fc-note-card">
+          <span className="eyebrow">Free, itemized estimates</span>
+          <h2 id="final-cta-title">Tell me about your project.</h2>
+          <p>Call or text me at <a href="tel:19784799406">(978)&nbsp;479-9406</a>, or use the form
+            above. I&rsquo;ll get back to you myself, usually within one business day, and set up a
+            time to come take a look.</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary btn-lg" href="#contact">Get my free estimate <i className="fa fa-arrow-right ico" aria-hidden="true"></i></a>
+            <a className="btn btn-ghost btn-lg" href="sms:19784799406"><i className="fa fa-comment ico" aria-hidden="true"></i> Text me</a>
+          </div>
+          <p className="fc-sign"><span className="signature">Eric Murray</span><span>Owner, Murray Home Improvement</span></p>
         </div>
-        <span className="fc-note"><i className="fa fa-star" aria-hidden="true"></i> 4.0 on Google &middot; Licensed &amp; insured &middot; 30+ years in Chelmsford</span>
       </div>
     </section>
   );

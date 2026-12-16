@@ -100,16 +100,16 @@ function Contact() {
   return (
     <section className="section contact" id="contact">
       <div className="wrap">
-        <div className="section-head reveal" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <span className="eyebrow no-rule" style={{ alignSelf: 'center' }}>Free estimates</span>
-          <h2 className="section-title">Tell us about your project</h2>
-          <p className="section-lead" style={{ textAlign: 'center', maxWidth: '52ch' }}>
-            Three quick questions and Eric will get back to you personally with a no-obligation estimate,
-            usually within one business day.
+        <div className="section-head">
+          <span className="eyebrow">Free estimates</span>
+          <h2 className="section-title">Ask for a free estimate</h2>
+          <p className="section-lead">
+            Three quick questions and I&rsquo;ll get back to you myself, usually within one business day.
+            No obligation.
           </p>
         </div>
 
-        <div className="contact-card reveal">
+        <div className="contact-card">
           <aside className="contact-aside">
             <div className="aside-eric">
               <img src="assets/eric-avatar.jpg" alt="Eric Murray" width="200" height="200" loading="lazy" decoding="async" />
