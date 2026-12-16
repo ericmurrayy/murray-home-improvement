@@ -1,39 +1,30 @@
 /* More.jsx — Meet Eric, brand band (truck), reviews, service-area map */
 
 function About() {
-  const creds = [['fa-shield', 'Licensed & insured'], ['fa-calendar', '30+ years'], ['fa-map-marker', 'Chelmsford, MA']];
   return (
     <section className="section about" id="about">
       <div className="wrap">
         <div className="about-grid">
-          <div className="about-media reveal">
+          <div className="about-media">
             <picture>
               <source type="image/avif" srcSet="assets/eric-on-site-800.avif 800w, assets/eric-on-site.avif 1200w" sizes="(max-width: 900px) 100vw, 46vw" />
               <img src="assets/eric-on-site.jpg" alt="Eric Murray, owner of Murray Home Improvement, on site in the middle of a kitchen remodel" loading="lazy" decoding="async" width="1200" height="1500" />
             </picture>
-            <div className="about-badge">
-              <b>30<span className="accent">+</span></b>
-              <span>years building<br />in Chelmsford</span>
-            </div>
           </div>
-          <div className="about-body reveal">
-            <span className="eyebrow">Meet the owner</span>
-            <h2 className="section-title">Three decades, one set of hands</h2>
-            <p>Murray Home Improvement is owner-operated. When you hire us, you work directly
-              with Eric Murray from the first estimate to the final walk-through. No call
-              centers, no rotating crews, no guesswork. One experienced craftsman who
-              answers the phone and stands behind every detail.</p>
-            <p>We specialize in residential remodeling and additions: second levels, kitchens,
-              bathrooms, basements, decks, exteriors and fully custom builds. We plan every
-              detail with experienced kitchen and home designers, then build around you and
-              your family. <b>If you want a professional you can trust in your home, you have
-              found him.</b></p>
+          <div className="about-body">
+            <span className="eyebrow">About me</span>
+            <h2 className="section-title">Thirty-some years, one set of hands</h2>
+            <p>Murray Home Improvement is just that: mine. When you hire us, you work with me,
+              Eric Murray, from the first estimate to the final walk-through. I answer the phone,
+              I&rsquo;m on the job, and I stand behind the work when it&rsquo;s done.</p>
+            <p>Most of what I build is residential remodeling and additions: second stories,
+              kitchens, bathrooms, basements, decks, exteriors and the odd custom piece, like the
+              footbridge I built for the Town of Chelmsford. For kitchens and bigger jobs I plan
+              the details with experienced designers, then build around your family&rsquo;s
+              schedule. <b>I treat every house like someone lives in it, because someone does.</b></p>
             <div className="about-foot">
               <div className="signature">Eric Murray</div>
               <span className="sig-role">Owner &amp; general contractor</span>
-            </div>
-            <div className="cred-row">
-              {creds.map(([ico, c]) => <span className="cred" key={c}><i className={'fa ' + ico} aria-hidden="true"></i>{c}</span>)}
             </div>
             <p className="reg-line">MA&nbsp;CSL&nbsp;#077319 · HIC&nbsp;#174394 · USDOT&nbsp;2353155</p>
           </div>
@@ -50,14 +41,11 @@ function BrandBand() {
       <img src="assets/murray-truck.jpg" alt="The Murray Home Improvement truck" loading="lazy" decoding="async" />
       <div className="brandband-veil"></div>
       <div className="wrap">
-        <div className="brandband-inner reveal">
-          <span className="eyebrow">Your remodeling specialist</span>
+        <div className="brandband-inner">
+          <span className="eyebrow">You&rsquo;ll see the truck</span>
           <h2 className="section-title">Frame to finish carpentry</h2>
-          <p>Licensed, insured, and on the road every day in Chelmsford and the towns next door. Fully credentialed,
-            so you can hire with confidence.</p>
-          <div className="reg-chips">
-            {regs.map(r => <span key={r}><i className="fa fa-check" aria-hidden="true" style={{ color: 'var(--accent)' }}></i>{r}</span>)}
-          </div>
+          <p>On the road every day in Chelmsford and the towns next door. Licensed and insured.</p>
+          <p className="reg-line">{regs.join(' \u00b7 ')}</p>
         </div>
       </div>
     </section>
@@ -79,18 +67,18 @@ function Testimonials() {
   return (
     <section className="section testimonials" id="reviews">
       <div className="wrap">
-        <div className="section-head reveal" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <span className="eyebrow no-rule" style={{ alignSelf: 'center' }}>Reviews</span>
-          <h2 className="section-title">Recommended by neighbors</h2>
-          <p className="section-lead" style={{ textAlign: 'center', maxWidth: '46ch' }}>
-            Word of mouth is how most of our projects start. Here&rsquo;s what homeowners say.
+        <div className="section-head">
+          <span className="eyebrow">Reviews</span>
+          <h2 className="section-title">Most of my work comes from neighbors talking</h2>
+          <p className="section-lead">
+            Word of mouth is how most jobs start. Here&rsquo;s what a few homeowners wrote.
           </p>
           <a className="g-rating" href={window.GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">
             <span className="stars" aria-hidden="true"><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star"></i><i className="fa fa-star-o"></i></span>
             <span><b>4.0</b> on Google &middot; 4 reviews</span>
           </a>
         </div>
-        <div className="reviews-grid reveal">
+        <div className="reviews-grid">
           {reviews.map(r => (
             <figure className={'review' + (r.source === 'google' ? ' review-featured' : '')} key={r.name}>
               {r.source === 'google'
@@ -109,7 +97,7 @@ function Testimonials() {
             </figure>
           ))}
         </div>
-        <div className="reveal" style={{ textAlign: 'center', marginTop: '32px' }}>
+        <div style={{ marginTop: '32px' }}>
           <a className="btn btn-ghost" href={window.GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noopener">
             <i className="fa fa-google ico" aria-hidden="true"></i> Worked with us? Leave a Google review
           </a>
@@ -132,25 +120,25 @@ function ServiceAreas() {
   return (
     <section className="section" id="areas">
       <div className="wrap">
-        <div className="section-head reveal" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <span className="eyebrow no-rule" style={{ alignSelf: 'center' }}>Service area</span>
+        <div className="section-head">
+          <span className="eyebrow">Where I work</span>
           <h2 className="section-title">Chelmsford and the towns next door</h2>
-          <p className="section-lead" style={{ textAlign: 'center', maxWidth: '50ch' }}>
-            Based in Chelmsford, MA, we keep our work close to home: Chelmsford and the towns around it.
+          <p className="section-lead">
+            I keep the work close to home, so I can be on every job: Chelmsford, the five towns that border it, and Acton, Concord and Bedford.
           </p>
         </div>
-        <div className="map-wrap reveal">
+        <div className="map-wrap">
           <div id="service-map" data-base=""></div>
           <div className="map-badge">
             <img src="assets/logo-horizontal.png" alt="Murray Home Improvement" />
             <span className="map-badge-txt"><b>Service area</b><span>Chelmsford, MA</span></span>
           </div>
         </div>
-        <p className="map-note"><i className="fa fa-info-circle ico" aria-hidden="true"></i> Chelmsford and its five neighboring towns, minutes from our home base. Tap any pin to explore that town.</p>
-        <div className="chip-links reveal" style={{ justifyContent: 'center', marginTop: '28px' }}>
+        <p className="map-note"><i className="fa fa-info-circle ico" aria-hidden="true"></i> Tap a pin to read about the work I do in that town.</p>
+        <div className="chip-links" style={{ marginTop: '28px' }}>
           {towns.map(t => <a key={t[1]} href={t[1]}>{t[0]}</a>)}
         </div>
-        <div className="reveal" style={{ textAlign: 'center', marginTop: '28px' }}>
+        <div style={{ marginTop: '28px' }}>
           <a className="btn btn-ghost btn-lg" href="areas.html">View all service areas <i className="fa fa-arrow-right ico" aria-hidden="true"></i></a>
         </div>
       </div>

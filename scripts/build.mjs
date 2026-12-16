@@ -319,7 +319,7 @@ const GA4_MEASUREMENT_ID = 'G-21MGYEV6MS';
     // already preloads them), and the sub-page hero photo marked as the priority image.
     if (!s.includes('rel="preload" as="font"')) {
       const base = s.includes('href="/site/') ? '/' : up;
-      s = s.replace('<style>', ['bricolage-grotesque-var-latin', 'hanken-grotesk-400-latin']
+      s = s.replace('<style>', ['source-serif-4-var-latin', 'hanken-grotesk-400-latin']
         .map(n => `<link rel="preload" as="font" type="font/woff2" href="${base}assets/fonts/${n}.woff2" crossorigin />\n  `).join('') + '<style>');
     }
     s = s.replace(/<img class="bg" (?![^>]*fetchpriority)/, '<img class="bg" fetchpriority="high" ');

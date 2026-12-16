@@ -10,12 +10,12 @@ class ErrorBoundary extends React.Component {
 }
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "accent": "#0b64d6",
+  "accent": "#1f4f8a",
   "theme": "light",
-  "display": "bricolage"
+  "display": "serif"
 }/*EDITMODE-END*/;
 
-const ACCENTS = ['#0b64d6', '#c8623a', '#3f7d5a', '#b8862b'];
+const ACCENTS = ['#1f4f8a', '#c8623a', '#3f7d5a', '#b8862b'];
 
 function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
@@ -55,21 +55,17 @@ function App() {
       <Header scrolled={scrolled} />
       <main>
         <ErrorBoundary><Hero /></ErrorBoundary>
-        <TrustBar />
         <Services />
         <Contact />
         <Work />
-        <MegaMarquee />
         <section className="section transformation" id="transformation">
           <div className="wrap">
-            <div className="section-head reveal" style={{ alignItems: 'center', textAlign: 'center' }}>
-              <span className="eyebrow no-rule" style={{ alignSelf: 'center' }}>Before / after</span>
-              <h2 className="section-title">See the transformation</h2>
-              <p className="section-lead" style={{ textAlign: 'center', maxWidth: '48ch' }}>
-                Drag the slider to reveal the difference. Same homes, reborn with new siding, windows and trim.
-              </p>
+            <div className="section-head">
+              <span className="eyebrow">Before and after</span>
+              <h2 className="section-title">Same houses, new siding, windows and trim</h2>
+              <p className="section-lead">Drag the handle across each photo to compare the house before I started with the finished job.</p>
             </div>
-            <div className="ba-grid reveal">
+            <div className="ba-grid">
               <figure>
                 <before-after before="assets/ba-front-before.jpg" before-small="assets/ba-front-before-900.jpg" after="assets/ba-front-after.jpg" after-small="assets/ba-front-after-900.jpg" before-label="Before" after-label="After"></before-after>
                 <figcaption>Full exterior remodel, front elevation</figcaption>
@@ -98,7 +94,7 @@ function App() {
           onChange={(v) => setTweak('theme', v)} />
 
         <TweakSection label="Typography" />
-        <TweakRadio label="Display font" value={t.display} options={['bricolage', 'grotesk', 'archivo']}
+        <TweakRadio label="Display font" value={t.display} options={['serif', 'grotesk', 'archivo']}
           onChange={(v) => setTweak('display', v)} />
       </TweaksPanel>
     </React.Fragment>
